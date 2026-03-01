@@ -1,0 +1,19 @@
+{% extends "assets/base.html" %}
+
+{% block content %}
+        <div class="container" style="max-width:760px; margin: 40px auto;">
+            <div class="page-card">
+                <h2 class="mb-3">{% if form.instance.pk %}Edit Asset{% else %}Create New Asset{% endif %}</h2>
+                <form method="post">
+                        {% csrf_token %}
+                        {{ form.as_p }}
+                        <div class="mt-3">
+                            <button type="submit" class="btn btn-primary">
+                                {% if form.instance.pk %}Update Asset{% else %}Save Asset{% endif %}
+                            </button>
+                            <a href="{% url 'asset-list' %}" class="btn btn-secondary ms-2">Cancel</a>
+                        </div>
+                </form>
+            </div>
+        </div>
+{% endblock %}

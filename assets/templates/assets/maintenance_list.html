@@ -1,0 +1,38 @@
+{% extends "assets/base.html" %}
+
+{% block content %}
+  <div class="container" style="max-width:900px; margin: 30px auto;">
+    <div class="page-card">
+      <h2>Maintenance Records for {{ asset.name }}</h2>
+      <div class="mb-3">
+        <a href="{% url 'maintenance-add' asset.pk %}" class="btn btn-success">Add Maintenance Record</a>
+        <a href="{% url 'asset-history' asset.pk %}" class="btn btn-secondary ms-2">Back to History</a>
+      </div>
+
+      {% if maintenance_logs %}
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Service Date</th>
+              <th>Description</th>
+              <th>Cost</th>
+              <th>Recorded At</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for m in maintenance_logs %}
+              <tr>
+                <td>{{ m.service_date|date:"M d, Y H:i" }}</td>
+                <td>{{ m.description }}</td>
+                <td>${{ m.cost }}</td>
+                <td>{{ m.created_at|date:"M d, Y H:i" }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <p>No maintenance records yet.</p>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}

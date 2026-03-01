@@ -1,0 +1,68 @@
+{% extends "assets/base.html" %}
+
+{% block content %}
+                <h1>Executive Dashboard</h1>
+
+               
+                        <div>
+                                <div>
+                                        <div style="font-size:12px; color:#6c757d;">TOTAL ASSETS</div>
+                                        <div style="font-size:20px; font-weight:700;">{{ total_assets }}</div>
+                                </div>
+                                <div>
+                                        <div style="font-size:12px; color:#6c757d;">TOTAL VALUE</div>
+                                        <div style="font-size:20px; font-weight:700;">${{ total_asset_value }}</div>
+                                </div>
+                                <div>
+                                        <div style="font-size:12px; color:#6c757d;">DEPARTMENTS</div>
+                                        <div style="font-size:20px; font-weight:700;">{{ departments_count }}</div>
+                                </div>
+                        </div>
+          
+
+                <h3>Cost by Department</h3>
+                <table class="table">
+                        <thead>
+                                <tr>
+                                        <th>DEPARTMENT</th>
+                                        <th style="text-align:right">TOTAL COST</th>
+                                </tr>
+                        </thead>
+                        <tbody>
+                                {% for row in cost_by_department %}
+                                <tr>
+                                        <td>{{ row.department }}</td>
+                                        <td style="text-align:right">${{ row.total }}</td>
+                                </tr>
+                                {% empty %}
+                                <tr><td colspan="2">No data</td></tr>
+                                {% endfor %}
+                        </tbody>
+                </table>
+
+                <h3>All Assets</h3>
+                <table class="table">
+                        <thead>
+                                <tr>
+                                        <th>ASSET NAME</th>
+                                        <th>TYPE</th>
+                                        <th style="text-align:right">COST</th>
+                                        <th>ASSIGNED TO</th>
+                                        <th>DEPARTMENT</th>
+                                </tr>
+                        </thead>
+                        <tbody>
+                                {% for asset in assets_list %}
+                                <tr>
+                                        <td>{{ asset.name }}</td>
+                                        <td>{{ asset.get_asset_type_display }}</td>
+                                        <td style="text-align:right">${{ asset.cost }}</td>
+                                        <td>{% if asset.assigned_to %}{{ asset.assigned_to.username }}{% else %}<span style="color:red">Unassigned</span>{% endif %}</td>
+                                        <td>{% if asset.assigned_to %}{{ asset.assigned_to.username }}{% else %}—{% endif %}</td>
+                                </tr>
+                                {% empty %}
+                                <tr><td colspan="5">No assets found.</td></tr>
+                                {% endfor %}
+                        </tbody>
+                </table>
+{% endblock %}
